@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>MLB Rivals – Companion Hub</title>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #050810;
+  --surface:   #0d1220;
+  --surface2:  #141a2e;
+  --border:    rgba(255,255,255,.07);
+  --blue:      #2f7cf6;
+  --blue-glow: rgba(47,124,246,.45);
+  --red:       #e63946;
+  --gold:      #f4b942;
+  --text:      #e8ecf5;
+  --muted:     rgba(232,236,245,.45);
+  --font-display: 'Bebas Neue', 'Arial Narrow', sans-serif;
+  --font-ui:     'Barlow Condensed', sans-serif;
+  --font-body:   'Barlow', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; }
+
+/* BG GRID */
+.bg-grid {
+  position: fixed; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(rgba(47,124,246,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(47,124,246,.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: gridScroll 25s linear infinite;
+  pointer-events: none;
+}
+.bg-grid::after {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(47,124,246,.12), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(230,57,70,.08), transparent 60%);
+}
+@keyframes gridScroll {
+  from { transform: translateY(0); }
+  to   { transform: translateY(60px); }
+}
+
+/* NAV */
+header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(5,8,16,.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  padding: 0 24px; height: 60px;
+  display: flex; align-items: center; justify-content: space-between; gap: 32px;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-display);
+  font-size: 1.4rem; letter-spacing: .08em;
+}
+.nav-logo .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--blue);
+  animation: pulse 2s ease-in-out infinite; flex-shrink: 0;
+}
+@keyframes pulse {
+  0%,100% { box-shadow: 0 0 0 0 var(--blue-glow); }
+  50%      { box-shadow: 0 0 0 6px rgba(47,124,246,0); }
+}
+nav { display: flex; gap: 2px; }
+.nav-link {
+  font-family: var(--font-ui); font-size: .875rem;
+  font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted); padding: 6px 14px; border-radius: 6px;
+  transition: color .2s, background .2s;
+}
+.nav-link:hover, .nav-link.active { color: var(--text); background: rgba(255,255,255,.06); }
+.nav-link.active { color: var(--blue); }
+
+/* HERO */
+.hero {
+  position: relative; z-index: 1;
+  min-height: 80vh;
+  display: flex; align-items: flex-end; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background-image: url('assets/images/ui/capsule.jpg');
+  background-size: cover; background-position: center top;
+  animation: heroZoom 20s ease-in-out infinite alternate;
+}
+@keyframes heroZoom {
+  from { transform: scale(1.04) translateY(0); }
+  to   { transform: scale(1.08) translateY(-12px); }
+}
+.hero-fade {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to top, var(--bg) 0%, rgba(5,8,16,.82) 32%, rgba(5,8,16,.18) 65%, transparent 100%),
+    linear-gradient(to right, rgba(5,8,16,.7) 0%, transparent 55%);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 1200px; margin: 0 auto;
+  padding: 0 24px 72px; width: 100%;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-ui); font-size: .75rem;
+  font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--blue); background: rgba(47,124,246,.12);
+  border: 1px solid rgba(47,124,246,.3);
+  padding: 5px 12px; border-radius: 4px; margin-bottom: 20px;
+  animation: fadeUp .6s ease both;
+}
+.hero-eyebrow::before { content: '⚾'; font-size: .7rem; }
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 9vw, 7rem);
+  line-height: .95; letter-spacing: .02em; text-transform: uppercase;
+  margin-bottom: 8px; animation: fadeUp .6s .1s ease both;
+}
+.hero-title .accent { color: var(--blue); }
+.hero-title .line2 {
+  display: block;
+  -webkit-text-stroke: 1px rgba(255,255,255,.2); color: transparent;
+}
+.hero-sub {
+  font-family: var(--font-ui); font-size: 1.1rem; font-weight: 400;
+  color: var(--muted); max-width: 480px; line-height: 1.5;
+  margin-bottom: 36px; animation: fadeUp .6s .2s ease both;
+}
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; animation: fadeUp .6s .3s ease both; }
+.btn-primary {
+  font-family: var(--font-ui); font-size: .9rem; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+  background: var(--blue); color: #fff;
+  padding: 13px 28px; border-radius: 6px;
+  transition: transform .2s, box-shadow .2s;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px var(--blue-glow); }
+.btn-secondary {
+  font-family: var(--font-ui); font-size: .9rem; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+  color: var(--text); background: rgba(255,255,255,.06);
+  border: 1px solid var(--border);
+  padding: 13px 28px; border-radius: 6px;
+  transition: background .2s, border-color .2s;
+}
+.btn-secondary:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.2); }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* STATS BAR */
+.stats-bar {
+  position: relative; z-index: 2;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.stats-inner {
+  max-width: 1200px; margin: 0 auto;
+  padding: 0 24px;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+}
+.stat-item {
+  padding: 22px 24px;
+  display: flex; align-items: center; gap: 14px;
+  border-right: 1px solid var(--border);
+  transition: background .2s;
+}
+.stat-item:last-child { border-right: none; }
+.stat-item:hover { background: rgba(255,255,255,.03); }
+.stat-icon {
+  font-size: 1.4rem; width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--surface2); border-radius: 10px; flex-shrink: 0;
+}
+.stat-label {
+  font-family: var(--font-ui); font-size: .7rem; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px;
+}
+.stat-value {
+  font-family: var(--font-display); font-size: 1.5rem;
+  letter-spacing: .04em; line-height: 1;
+}
+.stat-value.blue { color: var(--blue); }
+.stat-value.gold { color: var(--gold); }
+.stat-meta { font-family: var(--font-ui); font-size: .7rem; color: var(--muted); margin-top: 2px; }
+
+/* SECTION */
+.section {
+  position: relative; z-index: 1;
+  max-width: 1200px; margin: 0 auto; padding: 64px 24px;
+}
+.section-header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin-bottom: 32px; gap: 16px;
+}
+.section-title {
+  font-family: var(--font-display); font-size: 2rem;
+  letter-spacing: .04em; text-transform: uppercase;
+}
+.section-title span { color: var(--blue); }
+.section-link {
+  font-family: var(--font-ui); font-size: .75rem; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--blue); opacity: .8; transition: opacity .2s; white-space: nowrap;
+}
+.section-link:hover { opacity: 1; }
+.divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border) 20%, var(--border) 80%, transparent);
+  position: relative; z-index: 1;
+}
+
+/* FEATURED EVENT */
+.featured-event {
+  position: relative; border-radius: 16px; overflow: hidden;
+  border: 1px solid var(--border); min-height: 320px;
+  display: flex; align-items: flex-end; margin-bottom: 64px;
+}
+.featured-bg {
+  position: absolute; inset: 0;
+  background-image: url('assets/images/ui/featured-wbc.svg');
+  background-size: cover; background-position: center;
+  transition: transform .4s ease;
+}
+.featured-event:hover .featured-bg { transform: scale(1.03); }
+.featured-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(5,8,16,.98) 0%, rgba(5,8,16,.6) 40%, rgba(5,8,16,.1) 100%);
+}
+.featured-content {
+  position: relative; z-index: 2; padding: 32px;
+  width: 100%; max-width: 680px;
+}
+.featured-eyebrow {
+  font-family: var(--font-ui); font-size: .7rem; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 10px;
+  display: flex; align-items: center; gap: 6px;
+}
+.featured-eyebrow::before { content: '★'; }
+.featured-title {
+  font-family: var(--font-display); font-size: 2.4rem;
+  letter-spacing: .03em; line-height: 1; margin-bottom: 10px;
+}
+.featured-desc {
+  font-family: var(--font-ui); font-size: .9rem;
+  color: var(--muted); line-height: 1.5;
+  margin-bottom: 20px; max-width: 520px;
+}
+.featured-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.tag-wbc {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-family: var(--font-ui); font-size: .65rem; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase;
+  background: rgba(244,185,66,.15); border: 1px solid rgba(244,185,66,.35);
+  color: var(--gold); padding: 4px 10px; border-radius: 4px;
+}
+
+/* EVENTS GRID */
+.events-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;
+}
+.event-card {
+  border-radius: 12px; overflow: hidden;
+  border: 1px solid var(--border); background: var(--surface);
+  transition: transform .25s, border-color .25s, box-shadow .25s; cursor: pointer;
+}
+.event-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(47,124,246,.5);
+  box-shadow: 0 16px 40px rgba(0,0,0,.5), 0 0 20px var(--blue-glow);
+}
+.event-img-wrap {
+  position: relative; aspect-ratio: 16/9; overflow: hidden; background: var(--surface2);
+}
+.event-img-wrap img {
+  width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease;
+}
+.event-card:hover .event-img-wrap img { transform: scale(1.06); }
+.event-badge {
+  position: absolute; top: 10px; left: 10px;
+  font-family: var(--font-ui); font-size: .65rem; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase;
+  padding: 4px 9px; border-radius: 4px; backdrop-filter: blur(8px);
+}
+.badge-live  { background: rgba(230,57,70,.85);  color: #fff; }
+.badge-wbc   { background: rgba(244,185,66,.85);  color: #000; }
+.badge-event { background: rgba(47,124,246,.85);  color: #fff; }
+.event-body { padding: 16px; }
+.event-name {
+  font-family: var(--font-ui); font-size: 1rem; font-weight: 700;
+  line-height: 1.3; margin-bottom: 6px;
+}
+.event-meta {
+  font-family: var(--font-ui); font-size: .75rem;
+  color: var(--muted); display: flex; align-items: center; gap: 6px;
+}
+.event-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--red); animation: pulse 1.5s ease-in-out infinite; flex-shrink: 0;
+}
+.event-dot.off { background: var(--muted); animation: none; }
+
+/* QUICK NAV */
+.quick-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px;
+}
+.quick-tile {
+  border-radius: 12px; border: 1px solid var(--border);
+  background: var(--surface); padding: 24px;
+  display: flex; flex-direction: column; gap: 12px;
+  transition: transform .25s, border-color .25s, box-shadow .25s; cursor: pointer;
+}
+.quick-tile:hover {
+  transform: translateY(-4px);
+  border-color: rgba(47,124,246,.4);
+  box-shadow: 0 12px 32px rgba(0,0,0,.4);
+}
+.quick-icon {
+  font-size: 1.8rem; width: 52px; height: 52px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--surface2); border-radius: 12px; border: 1px solid var(--border);
+}
+.quick-label {
+  font-family: var(--font-display); font-size: 1.2rem;
+  letter-spacing: .04em; text-transform: uppercase;
+}
+.quick-desc {
+  font-family: var(--font-ui); font-size: .8rem; color: var(--muted); line-height: 1.4;
+}
+.quick-arrow {
+  font-size: .8rem; color: var(--blue);
+  font-family: var(--font-ui); font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; margin-top: auto;
+  display: flex; align-items: center; gap: 6px; transition: gap .2s;
+}
+.quick-tile:hover .quick-arrow { gap: 10px; }
+
+/* NEWS */
+.news-list { display: flex; flex-direction: column; gap: 1px; }
+.news-item {
+  display: flex; align-items: center; gap: 16px;
+  padding: 16px 20px; background: var(--surface);
+  border-radius: 8px; transition: background .2s; cursor: pointer;
+}
+.news-item:hover { background: var(--surface2); }
+.news-tag {
+  font-family: var(--font-ui); font-size: .65rem; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 4px;
+  white-space: nowrap; flex-shrink: 0;
+  min-width: 68px; text-align: center;
+}
+.tag-notice { background: rgba(47,124,246,.15); color: #6ea8fe; border: 1px solid rgba(47,124,246,.2); }
+.tag-update { background: rgba(52,211,153,.15); color: #6ee7b7; border: 1px solid rgba(52,211,153,.2); }
+.tag-scout  { background: rgba(244,185,66,.15); color: #fcd34d; border: 1px solid rgba(244,185,66,.2); }
+.news-title { font-family: var(--font-ui); font-size: .9rem; font-weight: 600; flex: 1; line-height: 1.3; }
+.news-date { font-family: var(--font-ui); font-size: .72rem; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+.news-chevron { color: var(--muted); font-size: .7rem; flex-shrink: 0; }
+
+/* FOOTER */
+footer {
+  position: relative; z-index: 1;
+  border-top: 1px solid var(--border); background: var(--surface);
+}
+.footer-inner {
+  max-width: 1200px; margin: 0 auto; padding: 32px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap;
+}
+.footer-logo { font-family: var(--font-display); font-size: 1.1rem; letter-spacing: .08em; color: var(--muted); }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a {
+  font-family: var(--font-ui); font-size: .75rem; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted); transition: color .2s;
+}
+.footer-links a:hover { color: var(--text); }
+.footer-copy { font-family: var(--font-ui); font-size: .72rem; color: rgba(232,236,245,.25); }
+
+/* HAMBURGER */
+.ham {
+  display: none; flex-direction: column; justify-content: center; gap: 5px;
+  width: 40px; height: 40px; padding: 8px; border-radius: 8px; cursor: pointer;
+  background: rgba(255,255,255,.06); border: 1px solid var(--border); flex-shrink: 0;
+  transition: background .2s;
+}
+.ham:hover { background: rgba(255,255,255,.1); }
+.ham span {
+  display: block; height: 2px; background: var(--text); border-radius: 2px;
+  transition: transform .3s, opacity .3s, width .3s;
+}
+.ham.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.ham.open span:nth-child(2) { opacity: 0; width: 0; }
+.ham.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* MOBILE NAV DRAWER */
+.mob-nav {
+  display: none; position: fixed; top: 60px; left: 0; right: 0; z-index: 99;
+  background: rgba(5,8,16,.97); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  flex-direction: column; padding: 12px 16px 20px;
+}
+.mob-nav.open { display: flex; }
+.mob-nav a {
+  font-family: var(--font-ui); font-size: 1.1rem; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted); padding: 14px 12px; border-radius: 8px;
+  border-bottom: 1px solid var(--border); transition: color .2s, background .2s;
+}
+.mob-nav a:last-child { border-bottom: none; }
+.mob-nav a:hover, .mob-nav a.active { color: var(--text); background: rgba(255,255,255,.06); }
+.mob-nav a.active { color: var(--blue); }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  nav { display: none; }
+  .ham { display: flex; }
+}
+
+@media (max-width: 768px) {
+  /* Nav */
+  .nav-inner { padding: 0 16px; }
+
+  /* Hero */
+  .hero { min-height: 70vh; }
+  .hero-content { padding: 0 16px 56px; }
+  .hero-title { font-size: clamp(2.8rem, 12vw, 4.5rem); }
+  .hero-sub { font-size: 1rem; margin-bottom: 28px; max-width: 100%; }
+  .hero-actions { gap: 10px; }
+  .btn-primary, .btn-secondary { padding: 12px 20px; font-size: .82rem; }
+
+  /* Stats bar — stack vertically */
+  .stats-inner { grid-template-columns: 1fr; }
+  .stat-item { border-right: none; border-bottom: 1px solid var(--border); padding: 18px 20px; }
+  .stat-item:last-child { border-bottom: none; }
+
+  /* Sections */
+  .section { padding: 44px 16px; }
+  .section-header { flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 24px; }
+  .section-title { font-size: 1.7rem; }
+
+  /* Featured event */
+  .featured-event { min-height: 260px; margin-bottom: 44px; }
+  .featured-content { padding: 24px 20px; }
+  .featured-title { font-size: 1.6rem; }
+  .featured-desc { font-size: .85rem; margin-bottom: 16px; }
+
+  /* Events grid — 1 column */
+  .events-grid { grid-template-columns: 1fr; gap: 12px; }
+
+  /* Quick nav — 2 col on mid mobile */
+  .quick-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .quick-tile { padding: 18px 16px; gap: 10px; }
+  .quick-icon { width: 44px; height: 44px; font-size: 1.5rem; }
+  .quick-label { font-size: 1rem; }
+  .quick-desc { font-size: .75rem; }
+
+  /* News items */
+  .news-item { padding: 14px 16px; gap: 10px; }
+  .news-date { display: none; }
+
+  /* Footer */
+  .footer-inner { flex-direction: column; align-items: flex-start; padding: 24px 16px; gap: 12px; }
+  .footer-links { flex-wrap: wrap; gap: 12px; }
+}
+
+@media (max-width: 480px) {
+  /* Hero */
+  .hero-content { padding: 0 16px 48px; }
+  .hero-eyebrow { font-size: .68rem; }
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .btn-primary, .btn-secondary { text-align: center; padding: 14px 20px; }
+
+  /* Stats */
+  .stat-icon { width: 38px; height: 38px; font-size: 1.2rem; }
+  .stat-value { font-size: 1.3rem; }
+
+  /* Quick nav — single column on small phones */
+  .quick-grid { grid-template-columns: 1fr; }
+
+  /* Events */
+  .featured-title { font-size: 1.3rem; }
+  .featured-desc { display: none; }
+
+  /* News */
+  .news-tag { display: none; }
+  .news-title { font-size: .85rem; }
+
+  /* Footer */
+  .footer-links { gap: 10px; }
+  .footer-links a { font-size: .7rem; }
+}
+</style>
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="dot"></span>MLB Rivals
+    </a>
+    <nav>
+      <a href="index.html"   class="nav-link active">Home</a>
+      <a href="scouts.html"  class="nav-link">Scouts</a>
+      <a href="players.html" class="nav-link">Players</a>
+      <a href="updates.html" class="nav-link">Updates</a>
+      <a href="guide.html"   class="nav-link">Guide</a>
+    </nav>
+    <button class="ham" id="ham" aria-label="Open menu" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<div class="mob-nav" id="mob-nav">
+  <a href="index.html" class="active">Home</a>
+  <a href="scouts.html">Scouts</a>
+  <a href="players.html">Players</a>
+  <a href="updates.html">Updates</a>
+  <a href="guide.html">Guide</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-fade"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Companion Hub · Season 3</div>
+    <h1 class="hero-title">
+      MLB<span class="accent"> Rivals</span>
+      <span class="line2">Hub</span>
+    </h1>
+    <p class="hero-sub">Player cards, scout odds, live events &amp; strategy — everything you need to build the perfect roster.</p>
+    <div class="hero-actions">
+      <a href="players.html" class="btn-primary">Browse Players</a>
+      <a href="scouts.html"  class="btn-secondary">Scout Rates</a>
+      <a href="updates.html" class="btn-secondary">v3.10.00 Patch →</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-icon">🎮</div>
+      <div>
+        <div class="stat-label">Steam Players</div>
+        <div class="stat-value blue" id="playerCount">Loading…</div>
+        <div class="stat-meta" id="playerMeta">Live data</div>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon">⚾</div>
+      <div>
+        <div class="stat-label">Latest Update</div>
+        <div class="stat-value gold">v3.10.00</div>
+        <div class="stat-meta">WBC Special · Feb 27, 2026</div>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon">🌍</div>
+      <div>
+        <div class="stat-label">Active Season</div>
+        <div class="stat-value">Season 3</div>
+        <div class="stat-meta">2026 World Baseball Classic</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURED EVENT -->
+<div class="section" style="padding-bottom:0;">
+  <div class="section-header">
+    <h2 class="section-title">Featured <span>Event</span></h2>
+    <a href="https://community.withhive.com/MLB9IRIVALS/en/board/14" target="_blank" class="section-link">All Events →</a>
+  </div>
+  <div class="featured-event">
+    <div class="featured-bg"></div>
+    <div class="featured-overlay"></div>
+    <div class="featured-content">
+      <div class="featured-eyebrow">Now Live · Through Mar 23, 2026</div>
+      <h3 class="featured-title">2026 World Baseball Classic Special Promotion Pt. 2</h3>
+      <p class="featured-desc">Player Upgrade Event, RBI Battle, Daily Missions, Lucky Wheel, Pick 'em &amp; Purchase Rewards — tied directly to real WBC game results.</p>
+      <div class="featured-actions">
+        <span class="tag-wbc">🌐 WBC 2026</span>
+        <a href="https://community.withhive.com/MLB9IRIVALS/en/board/14/14421" target="_blank" class="btn-primary" style="font-size:.8rem;padding:10px 20px;">View Details</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ACTIVE EVENTS -->
+<div class="section">
+  <div class="section-header">
+    <h2 class="section-title">Active <span>Events</span></h2>
+    <a href="https://community.withhive.com/MLB9IRIVALS/en/board/14" target="_blank" class="section-link">View All →</a>
+  </div>
+  <div class="events-grid">
+
+    <a href="https://community.withhive.com/MLB9IRIVALS/en/board/14/14392" target="_blank" class="event-card">
+      <div class="event-img-wrap">
+        <img src="assets/images/ui/event-30trade.svg" alt="30th Trade Event" loading="lazy"/>
+        <span class="event-badge badge-event">Trade Event</span>
+      </div>
+      <div class="event-body">
+        <div class="event-name">30th Trade Event — Preferred Team Prime Card</div>
+        <div class="event-meta"><span class="event-dot"></span> Mar 2 – Apr 1</div>
+      </div>
+    </a>
+
+    <a href="https://community.withhive.com/MLB9IRIVALS/en/board/14/14352" target="_blank" class="event-card">
+      <div class="event-img-wrap">
+        <img src="assets/images/ui/event-wbc-match.svg" alt="WBC Event Match" loading="lazy"/>
+        <span class="event-badge badge-wbc">WBC 2026</span>
+      </div>
+      <div class="event-body">
+        <div class="event-name">WBC Special Event Match — Tokyo, San Juan, Houston, Miami</div>
+        <div class="event-meta"><span class="event-dot"></span> Feb 25 – Mar 23</div>
+      </div>
+    </a>
+
+    <a href="https://community.withhive.com/MLB9IRIVALS/en/board/14/14347" target="_blank" class="event-card">
+      <div class="event-img-wrap">
+        <img src="assets/images/ui/event-wbc-promo.svg" alt="WBC Special Promotion Part 1" loading="lazy"/>
+        <span class="event-badge badge-wbc">WBC 2026</span>
+      </div>
+      <div class="event-body">
+        <div class="event-name">WBC Special Promotion Part 1 — Scout, Event Pass &amp; Shop</div>
+        <div class="event-meta"><span class="event-dot"></span> Feb 25 – Mar 23</div>
+      </div>
+    </a>
+
+    <a href="https://community.withhive.com/MLB9IRIVALS/en/board/14/14175" target="_blank" class="event-card">
+      <div class="event-img-wrap">
+        <img src="assets/images/ui/event-spring.svg" alt="Spring Training Event" loading="lazy"/>
+        <span class="event-badge badge-event">Spring Training</span>
+      </div>
+      <div class="event-body">
+        <div class="event-name">2026 Spring Training — Daily Missions &amp; Event Pass</div>
+        <div class="event-meta"><span class="event-dot"></span> Feb 19 – Mar 24</div>
+      </div>
+    </a>
+
+    <a href="https://community.withhive.com/MLB9IRIVALS/en/board/14/14170" target="_blank" class="event-card">
+      <div class="event-img-wrap">
+        <img src="assets/images/ui/event-spring2.svg" alt="Spring Training Special Event Game" loading="lazy"/>
+        <span class="event-badge badge-event">Event Game</span>
+      </div>
+      <div class="event-body">
+        <div class="event-name">Spring Training Special Event Game — 4 Stages</div>
+        <div class="event-meta"><span class="event-dot"></span> Feb 9 – Mar 23</div>
+      </div>
+    </a>
+
+    <a href="https://community.withhive.com/MLB9IRIVALS/en/board/14/14378" target="_blank" class="event-card">
+      <div class="event-img-wrap">
+        <img src="assets/images/ui/event-rbi.svg" alt="RBI Battle Event Pass" loading="lazy"/>
+        <span class="event-badge badge-event">Event Pass</span>
+      </div>
+      <div class="event-body">
+        <div class="event-name">RBI Battle Event Pass — Milestones &amp; Premium Rewards</div>
+        <div class="event-meta"><span class="event-dot"></span> Feb 26 – Mar 26</div>
+      </div>
+    </a>
+
+    <a href="https://community.withhive.com/MLB9IRIVALS/en/board/14/14148" target="_blank" class="event-card">
+      <div class="event-img-wrap">
+        <img src="assets/images/ui/event-showdown.svg" alt="Showdown Event" loading="lazy"/>
+        <span class="event-badge badge-live">Showdown</span>
+      </div>
+      <div class="event-body">
+        <div class="event-name">Showdown Event — Daily Missions, Game &amp; Event Pass</div>
+        <div class="event-meta"><span class="event-dot"></span> Feb 10 – Feb 28</div>
+      </div>
+    </a>
+
+    <a href="https://community.withhive.com/MLB9IRIVALS/en/board/14/14062" target="_blank" class="event-card">
+      <div class="event-img-wrap">
+        <img src="assets/images/ui/event-tiebreaker.svg" alt="Tiebreaker Ace Showdown" loading="lazy"/>
+        <span class="event-badge badge-live">Competitive</span>
+      </div>
+      <div class="event-body">
+        <div class="event-name">Tiebreaker Ace Showdown — 1v1 Real-Time Matches</div>
+        <div class="event-meta"><span class="event-dot off"></span> Feb 5 – Feb 18</div>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- QUICK NAV -->
+<div class="section">
+  <div class="section-header">
+    <h2 class="section-title">Hub <span>Navigation</span></h2>
+  </div>
+  <div class="quick-grid">
+    <a href="players.html" class="quick-tile">
+      <div class="quick-icon">🃏</div>
+      <div class="quick-label">Players</div>
+      <div class="quick-desc">Full card database — Season, Signature, HOF, WBC, and more.</div>
+      <div class="quick-arrow">Browse <span>→</span></div>
+    </a>
+    <a href="scouts.html" class="quick-tile">
+      <div class="quick-icon">🔭</div>
+      <div class="quick-label">Scouts</div>
+      <div class="quick-desc">Pull rates, scout pool breakdowns, and optimal scouting strategies.</div>
+      <div class="quick-arrow">Explore <span>→</span></div>
+    </a>
+    <a href="updates.html" class="quick-tile">
+      <div class="quick-icon">📋</div>
+      <div class="quick-label">Updates</div>
+      <div class="quick-desc">Every patch note from v1.x to v3.10.00 — fully detailed.</div>
+      <div class="quick-arrow">Read <span>→</span></div>
+    </a>
+    <a href="guide.html" class="quick-tile">
+      <div class="quick-icon">📖</div>
+      <div class="quick-label">Guide</div>
+      <div class="quick-desc">Beginner tips, Signature Black mechanics, Rival Link &amp; advanced strategy.</div>
+      <div class="quick-arrow">Learn <span>→</span></div>
+    </a>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- RECENT NOTICES -->
+<div class="section">
+  <div class="section-header">
+    <h2 class="section-title">Recent <span>Notices</span></h2>
+    <a href="https://community.withhive.com/MLB9IRIVALS/en/board/2" target="_blank" class="section-link">Official Board →</a>
+  </div>
+  <div class="news-list">
+    <a href="https://community.withhive.com/MLB9IRIVALS/en/board/2/14467" target="_blank" class="news-item">
+      <span class="news-tag tag-notice">Notice</span>
+      <span class="news-title">Server Patch Notice</span>
+      <span class="news-date">Mar 3, 2026</span>
+      <span class="news-chevron">›</span>
+    </a>
+    <a href="https://community.withhive.com/MLB9IRIVALS/en/board/2/14456" target="_blank" class="news-item">
+      <span class="news-tag tag-notice">Notice</span>
+      <span class="news-title">Potential Reset Premium Package Sale Notice</span>
+      <span class="news-date">Mar 2, 2026</span>
+      <span class="news-chevron">›</span>
+    </a>
+    <a href="https://community.withhive.com/MLB9IRIVALS/en/board/2/14447" target="_blank" class="news-item">
+      <span class="news-tag tag-notice">Notice</span>
+      <span class="news-title">Special Skill Package Sale Notice</span>
+      <span class="news-date">Mar 1, 2026</span>
+      <span class="news-chevron">›</span>
+    </a>
+    <a href="https://community.withhive.com/MLB9IRIVALS/en/board/14/14421" target="_blank" class="news-item">
+      <span class="news-tag tag-scout">Event</span>
+      <span class="news-title">2026 World Baseball Classic Special Promotion Part 2</span>
+      <span class="news-date">Feb 28, 2026</span>
+      <span class="news-chevron">›</span>
+    </a>
+    <a href="https://community.withhive.com/MLB9IRIVALS/en/board/9" target="_blank" class="news-item">
+      <span class="news-tag tag-update">Update</span>
+      <span class="news-title">v3.10.00 Version Update — World Baseball Classic 2026</span>
+      <span class="news-date">Feb 27, 2026</span>
+      <span class="news-chevron">›</span>
+    </a>
+    <a href="https://community.withhive.com/MLB9IRIVALS/en/board/2/14411" target="_blank" class="news-item">
+      <span class="news-tag tag-scout">Scout</span>
+      <span class="news-title">Prime Pick-Up Scout Schedule Notice</span>
+      <span class="news-date">Feb 27, 2026</span>
+      <span class="news-chevron">›</span>
+    </a>
+    <a href="https://community.withhive.com/MLB9IRIVALS/en/board/2/14363" target="_blank" class="news-item">
+      <span class="news-tag tag-notice">Notice</span>
+      <span class="news-title">Known Issues Notice (Fixed)</span>
+      <span class="news-date">Feb 24, 2026</span>
+      <span class="news-chevron">›</span>
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">MLB Rivals Hub · 2026</div>
+    <div class="footer-links">
+      <a href="https://community.withhive.com/MLB9IRIVALS" target="_blank">Community</a>
+      <a href="https://twitter.com/MLBrivalsus" target="_blank">X / Twitter</a>
+      <a href="https://www.facebook.com/mlbrivals.us" target="_blank">Facebook</a>
+      <a href="https://store.steampowered.com/app/2569510" target="_blank">Steam</a>
+    </div>
+    <div class="footer-copy">Unofficial fan companion · Not affiliated with Com2uS or MLB</div>
+  </div>
+</footer>
+
+<script>
+function toggleNav() {
+  const ham = document.getElementById('ham');
+  const nav = document.getElementById('mob-nav');
+  ham.classList.toggle('open');
+  nav.classList.toggle('open');
+  ham.setAttribute('aria-label', nav.classList.contains('open') ? 'Close menu' : 'Open menu');
+}
+// Close mobile nav when any link inside it is tapped
+document.getElementById('mob-nav').querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    document.getElementById('ham').classList.remove('open');
+    document.getElementById('mob-nav').classList.remove('open');
+  });
+});
+
+async function loadPlayerCount() {
+  const el = document.getElementById("playerCount");
+  const meta = document.getElementById("playerMeta");
+
+  // Try direct Steam API first (works on desktop, blocked on some mobile browsers due to mixed content)
+  const endpoints = [
+    `https://api.allorigins.win/raw?url=${encodeURIComponent("https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=2569510")}`,
+    `https://corsproxy.io/?${encodeURIComponent("https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=2569510")}`,
+  ];
+
+  for (const url of endpoints) {
+    try {
+      const res = await fetch(url, { signal: AbortSignal.timeout(6000) });
+      if (!res.ok) continue;
+      const data = await res.json();
+      const count = data?.response?.player_count;
+      if (count != null && count > 0) {
+        el.textContent = count.toLocaleString();
+        if (meta) meta.textContent = "Live · Steam API";
+        return;
+      }
+    } catch { /* try next */ }
+  }
+
+  // Fallback: scrape SteamDB embed which has no CORS restriction
+  try {
+    const res = await fetch("https://api.allorigins.win/raw?url=https://steamdb.info/api/GetCurrentPlayers?appid=2569510", {
+      signal: AbortSignal.timeout(6000)
+    });
+    const data = await res.json();
+    const count = data?.players ?? data?.data;
+    if (count != null) {
+      el.textContent = Number(count).toLocaleString();
+      if (meta) meta.textContent = "Live · SteamDB";
+      return;
+    }
+  } catch { /* ignore */ }
+
+  el.textContent = "—";
+  if (meta) meta.textContent = "Data temporarily unavailable";
+}
+loadPlayerCount();
+// Refresh every 3 minutes
+setInterval(loadPlayerCount, 3 * 60 * 1000);
+</script>
+</body>
+</html>
